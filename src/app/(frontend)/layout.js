@@ -1,9 +1,9 @@
 import { LinkrunnerScript } from '@linkrunner/web/next'
 import './globals.css'
 
-// Linkrunner Web SDK token (Linkrunner dashboard > Settings > Project Details). The SDK is
-// skipped when it is unset, so local and preview builds send no events.
-const linkrunnerToken = process.env.NEXT_PUBLIC_LINKRUNNER_WEB_TOKEN?.trim()
+// Linkrunner Web SDK token for the Cornelia project (Linkrunner dashboard > Settings >
+// Project Details). It is a public, client-side token, not a secret.
+const LINKRUNNER_WEB_TOKEN = 'lr_web_0779cd74aa1d442fbb9d6dfd'
 
 export const metadata = {
   title: 'Home | Project Cornelia AINA Foundation',
@@ -30,7 +30,7 @@ export default function RootLayout({ children }) {
       </head>
       <body className="bg-surface text-on-surface">
         {children}
-        {linkrunnerToken && <LinkrunnerScript token={linkrunnerToken} />}
+        <LinkrunnerScript token={LINKRUNNER_WEB_TOKEN} />
       </body>
     </html>
   )
