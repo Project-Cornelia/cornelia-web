@@ -1,58 +1,27 @@
-'use client'
-
-import { useEffect, useState } from 'react'
 import Header from '@/components/Header'
 import HeroSection from '@/components/Home/HeroSection'
-import TimelineSection from '@/components/Home/TimelineSection'
-import ThreePillarsSection from '@/components/Home/ThreePillarsSection'
+import ImpactNumbersSection from '@/components/Home/ImpactNumbersSection'
+import OurApproachSection from '@/components/Home/OurApproachSection'
+import PartnersSection from '@/components/Home/PartnersSection'
+import CorneliaStorySection from '@/components/Home/CorneliaStorySection'
+import VideoSection from '@/components/Home/VideoSection'
+import FAQSection from '@/components/Home/FAQSection'
 import Footer from '@/components/Footer'
-import FeaturedPublicationsSection from '@/components/Home/FeaturedPublicationsSection'
 
-  export default function Home() {
-    const [publications, setPublications] = useState([])
-    const [loading, setLoading] = useState(true)
-  
-    useEffect(() => {
-      const fetchPublications = async () => {
-        try {
-          const response = await fetch('/api/frontend/publications')
-          const data = await response.json()
-          setPublications(data)
-        } catch (error) {
-          console.error('Error loading publications:', error)
-        } finally {
-          setLoading(false)
-        }
-      }
-  
-      fetchPublications()
-    }, [])
-  
-    if (loading) {
-      return (
-        <>
-          <Header />
-          <main className="bg-surface overflow-x-hidden">
-            <div className="min-h-screen flex items-center justify-center">
-              <p className="font-body-md text-on-surface-variant">Loading publications...</p>
-            </div>
-          </main>
-          <Footer />
-        </>
-      )
-    }
-
+export default function Home() {
   return (
     <>
       <Header />
       <main className="bg-surface overflow-x-hidden">
         <HeroSection />
-        <TimelineSection />
-        <ThreePillarsSection />
-        <FeaturedPublicationsSection publications={publications} />
+        <ImpactNumbersSection />
+        <OurApproachSection />
+        <PartnersSection />
+        <CorneliaStorySection />
+        <VideoSection />
+        <FAQSection />
       </main>
       <Footer />
     </>
   )
 }
-
