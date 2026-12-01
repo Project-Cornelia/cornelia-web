@@ -1,4 +1,9 @@
+import { LinkrunnerScript } from '@linkrunner/web/next'
 import './globals.css'
+
+// Linkrunner Web SDK token for the Cornelia project (Linkrunner dashboard > Settings >
+// Project Details). It is a public, client-side token, not a secret.
+const LINKRUNNER_WEB_TOKEN = 'lr_web_0779cd74aa1d442fbb9d6dfd'
 
 export const metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || 'https://projectcornelia.org'),
@@ -28,7 +33,10 @@ export default function RootLayout({ children }) {
           rel="stylesheet"
         />
       </head>
-      <body className="bg-surface text-on-surface">{children}</body>
+      <body className="bg-surface text-on-surface">
+        {children}
+        <LinkrunnerScript token={LINKRUNNER_WEB_TOKEN} />
+      </body>
     </html>
   )
 }
