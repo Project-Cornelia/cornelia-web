@@ -1,6 +1,11 @@
+import { LinkrunnerScript } from '@linkrunner/web/next'
 import './globals.css'
 import { Crimson_Pro, Manrope } from 'next/font/google'
 import SiteLoader from '@/components/motion/SiteLoader'
+
+// Linkrunner Web SDK token for the Cornelia project (Linkrunner dashboard > Settings >
+// Project Details). It is a public, client-side token, not a secret.
+const LINKRUNNER_WEB_TOKEN = 'lr_web_0779cd74aa1d442fbb9d6dfd'
 
 const displayFont = Crimson_Pro({
   subsets: ['latin'],
@@ -42,6 +47,7 @@ export default function RootLayout({ children }) {
       <body className={`${bodyFont.variable} ${displayFont.variable} bg-surface font-sans text-on-surface antialiased`}>
         <SiteLoader />
         {children}
+        <LinkrunnerScript token={LINKRUNNER_WEB_TOKEN} />
       </body>
     </html>
   )
