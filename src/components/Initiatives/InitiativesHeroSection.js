@@ -2,13 +2,12 @@
 
 export default function InitiativesHeroSection() {
   return (
-    <section className="bg-surface-tint bg-surface-container-low py-12 md:py-16 px-gutter">
-      <div className="bg-surface-tint h-32 md:h-40"></div>
-      <div className="max-w-7xl mx-auto">
-        <h1 className="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-surface mb-4">
+    <section className="border-b border-primary/10 bg-surface-container-low px-gutter pb-12 pt-36 md:pb-16 md:pt-40">
+      <div className="mx-auto max-w-7xl">
+        <h1 className="font-headline-lg text-[2.75rem] font-medium leading-tight text-on-surface md:text-5xl">
           Our Initiatives
         </h1>
-        <p className="font-body-md text-body-md text-surface-dim max-w-3xl">
+        <p className="mt-4 max-w-2xl font-body-md text-base leading-relaxed text-on-surface-variant md:text-lg">
           Making every woman&apos;s voice central to all conversations that matter.
         </p>
       </div>

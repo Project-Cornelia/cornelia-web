@@ -210,6 +210,12 @@ export default buildConfig({
           },
         },
         {
+          name: 'cover',
+          type: 'upload',
+          relationTo: 'media',
+          admin: { description: 'Optional cover image shown on the initiative card and expanded story.' },
+        },
+        {
           name: 'atAGlance',
           type: 'array',
           label: 'At a glance',

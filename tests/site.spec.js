@@ -17,6 +17,23 @@ test('home carousel, impact and FAQ remain interactive', async ({ page }) => {
   expect(errors).toEqual([])
 })
 
+test('initiative stories open, close, and support Escape', async ({ page }) => {
+  const errors = []
+  page.on('pageerror', (error) => errors.push(error.message))
+
+  await page.goto('/initiatives')
+  await expect(page.getByRole('heading', { name: 'Our Initiatives' })).toBeVisible()
+  await page.getByRole('button', { name: /Read the story/ }).first().click()
+  await expect(page.getByRole('button', { name: 'Close story' })).toBeVisible()
+  await page.keyboard.press('Escape')
+  await expect(page.getByRole('button', { name: 'Close story' })).toHaveCount(0)
+
+  await page.getByRole('button', { name: /Read the story/ }).first().click()
+  await page.getByRole('button', { name: 'Close story' }).click()
+  await expect(page.getByRole('button', { name: 'Close story' })).toHaveCount(0)
+  expect(errors).toEqual([])
+})
+
 test('all resource tabs share the same library layout and links', async ({ page }) => {
   await page.goto('/resources')
   await expect(page.getByText('Featured resource')).toBeVisible()

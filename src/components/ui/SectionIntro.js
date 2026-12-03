@@ -21,7 +21,7 @@ export default function SectionIntro({
         </p>
       )}
       <h2
-        className={`font-headline-lg text-[2.25rem] font-medium leading-[1.08] tracking-[-0.02em] md:text-[3rem] ${
+        className={`font-headline-lg text-[2.25rem] font-medium leading-[1.08] tracking-[-0.02em] md:text-[2.75rem] ${
           dark ? 'text-white' : 'text-on-surface'
         }`}
       >

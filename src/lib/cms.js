@@ -85,6 +85,7 @@ function normalizeInitiative(doc) {
     emoji: doc.emoji ?? null,
     category: doc.category ?? '',
     description: doc.description ?? '',
+    cover: resolveImageUrl(doc.cover),
     atAGlance: Array.isArray(doc.atAGlance)
       ? doc.atAGlance
           .map(stat => ({ value: stat.value ?? '', label: stat.label ?? '' }))

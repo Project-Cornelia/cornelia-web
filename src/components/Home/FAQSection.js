@@ -56,7 +56,7 @@ export default function FAQSection() {
       <div className="mx-auto grid max-w-7xl gap-12 lg:grid-cols-[0.72fr_1.28fr] lg:gap-20">
         <Reveal>
           <div className="lg:sticky lg:top-36">
-            <SectionIntro eyebrow="Questions, answered" title="Frequently Asked Questions" />
+            <SectionIntro title="Frequently Asked Questions" />
             <Button asChild variant="link" className="mt-7">
               <a href="mailto:contact.projectcornelia@gmail.com">
                 Still curious? Write to us <span aria-hidden="true">↗</span>

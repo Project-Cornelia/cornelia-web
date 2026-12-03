@@ -1,7 +1,7 @@
 import { mkdir, writeFile } from 'node:fs/promises'
 import { chromium } from '@playwright/test'
 
-const baseURL = process.env.BASE_URL || 'http://localhost:3001'
+const baseURL = process.env.BASE_URL || 'http://localhost:3000'
 const outputDir = new URL('../playwright-output/screenshots/', import.meta.url)
 await mkdir(outputDir, { recursive: true })
 
@@ -35,6 +35,14 @@ for (const chapter of ['impact', 'approach', 'partners', 'cornelia', 'founder', 
   await capture(`home-${chapter}`)
 }
 
+await page.goto(`${baseURL}/initiatives`, { waitUntil: 'networkidle' })
+await page.waitForTimeout(700)
+await capture('initiatives-desktop')
+await page.getByRole('button', { name: /Read the story/ }).first().click()
+await page.waitForTimeout(700)
+await capture('initiative-expanded')
+await page.keyboard.press('Escape')
+
 await page.goto(`${baseURL}/resources`, { waitUntil: 'networkidle' })
 await page.waitForTimeout(700)
 await capture('resources-from-our-desk-desktop')
@@ -49,6 +57,9 @@ await page.setViewportSize({ width: 390, height: 844 })
 await page.goto(baseURL, { waitUntil: 'networkidle' })
 await page.waitForTimeout(700)
 await capture('home-mobile')
+await page.goto(`${baseURL}/initiatives`, { waitUntil: 'networkidle' })
+await page.waitForTimeout(500)
+await capture('initiatives-mobile')
 await page.goto(`${baseURL}/resources`, { waitUntil: 'networkidle' })
 await page.getByRole('tab', { name: /^Toolkits/ }).click()
 await page.waitForTimeout(700)

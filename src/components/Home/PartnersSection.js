@@ -40,7 +40,7 @@ export default function PartnersSection() {
       <div className="mx-auto max-w-7xl px-gutter">
         <Reveal>
           <div className="grid items-end gap-6 md:grid-cols-2 md:gap-16">
-            <SectionIntro eyebrow="Organisations we’ve worked with" title="Our Partners" dark />
+            <SectionIntro title="Our Partners" dark />
             <p className="max-w-xl font-body-md text-base leading-relaxed text-white/65 md:justify-self-end md:text-lg">
               We’ve worked with governmental, academic and non-governmental organisations across India, Nepal and Austria.
             </p>

@@ -1,9 +1,9 @@
 'use client'
 
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import Link from 'next/link'
 import Image from 'next/image'
-import { motion, useReducedMotion } from 'motion/react'
+import { motion, useReducedMotion, useScroll, useTransform } from 'motion/react'
 import { editorialEase } from '@/components/motion/Reveal'
 import { Button } from '@/components/ui/button'
 
@@ -28,6 +28,11 @@ export default function HeroSection() {
   const [active, setActive] = useState(0)
   const [paused, setPaused] = useState(false)
   const reduceMotion = useReducedMotion()
+  const sectionRef = useRef(null)
+  const { scrollYProgress } = useScroll({ target: sectionRef, offset: ['start start', 'end start'] })
+  const contentY = useTransform(scrollYProgress, [0, 1], [0, 64])
+  const contentOpacity = useTransform(scrollYProgress, [0, 0.85], [1, 0])
+  const backgroundScale = useTransform(scrollYProgress, [0, 1], [1, 1.06])
 
   useEffect(() => {
     if (paused || reduceMotion) return undefined
@@ -48,11 +53,12 @@ export default function HeroSection() {
 
   return (
     <section
+      ref={sectionRef}
       id="hero"
       data-chapter
       className="relative flex min-h-[100svh] items-end overflow-hidden bg-neutral-900 px-gutter pb-10 pt-36 text-white md:pb-12"
     >
-      <div className="absolute inset-0" aria-hidden="true">
+      <motion.div className="absolute inset-0" style={{ scale: reduceMotion ? 1 : backgroundScale }} aria-hidden="true">
         {slides.map((slide, index) => (
           <motion.div
             key={slide.src}
@@ -80,26 +86,18 @@ export default function HeroSection() {
         <div className="absolute inset-0 bg-neutral-950/25" />
         <div className="absolute inset-0 bg-gradient-to-t from-neutral-950/95 via-neutral-950/35 to-neutral-950/20" />
         <div className="absolute inset-0 bg-gradient-to-r from-neutral-950/45 via-transparent to-transparent" />
-      </div>
+      </motion.div>
 
-      <div className="relative z-10 mx-auto w-full max-w-7xl">
-        <motion.div
-          custom={0.2}
-          variants={entrance}
-          initial={reduceMotion ? false : 'hidden'}
-          animate="visible"
-          className="mb-6 flex items-center gap-3 font-label-lg text-[11px] uppercase tracking-[0.24em] text-white/70"
-        >
-          <span className="h-px w-10 bg-white/50" />
-          Project Cornelia · AINA Foundation
-        </motion.div>
-
+      <motion.div
+        className="relative z-10 mx-auto w-full max-w-7xl"
+        style={{ y: reduceMotion ? 0 : contentY, opacity: reduceMotion ? 1 : contentOpacity }}
+      >
         <motion.h1
           custom={0.32}
           variants={entrance}
           initial={reduceMotion ? false : 'hidden'}
           animate="visible"
-          className="max-w-4xl font-display-lg text-[clamp(2.75rem,5.4vw,5rem)] font-medium leading-[1.02] tracking-[-0.025em] text-white"
+          className="max-w-4xl font-display-lg text-[clamp(2.65rem,4.8vw,4.5rem)] font-medium leading-[1.04] tracking-[-0.02em] text-white"
         >
           Collective.Conversation. Criticism.
         </motion.h1>
@@ -168,14 +166,14 @@ export default function HeroSection() {
           </div>
           <button
             type="button"
+            aria-label="Scroll to our impact"
             onClick={() => document.getElementById('impact')?.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth' })}
-            className="group hidden items-center gap-3 font-label-lg text-[11px] uppercase tracking-[0.2em] text-white/65 transition-colors hover:text-white sm:flex"
+            className="group hidden h-9 w-9 items-center justify-center rounded-full border border-white/30 text-white/65 transition-all hover:border-white hover:text-white sm:flex"
           >
-            Begin the journey
-            <span aria-hidden="true" className="flex h-9 w-9 items-center justify-center rounded-full border border-white/30 transition-transform group-hover:translate-y-1">↓</span>
+            <span aria-hidden="true" className="transition-transform group-hover:translate-y-1">↓</span>
           </button>
         </motion.div>
-      </div>
+      </motion.div>
     </section>
   )
 }

@@ -17,16 +17,11 @@ export default function VideoSection() {
     <section id="founder" data-chapter className="bg-surface-container-low px-gutter py-16 md:py-24">
       <div className="mx-auto max-w-6xl">
         <Reveal>
-          <SectionIntro
-            eyebrow="In our own words"
-            title="From the Founder’s Desk"
-            align="center"
-            className="max-w-3xl"
-          />
+          <SectionIntro title="From the Founder’s Desk" align="center" className="max-w-3xl" />
         </Reveal>
 
         <Reveal delay={0.12} y={36}>
-          <div className="relative mt-10 aspect-video overflow-hidden rounded-[1.75rem] border border-white/60 bg-neutral-950 shadow-lift">
+          <div className="relative mt-10 aspect-video overflow-hidden rounded-xl border border-white/60 bg-neutral-950 shadow-soft">
             {VIDEO_ID ? (
               <iframe
                 className="absolute inset-0 h-full w-full"

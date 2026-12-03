@@ -1,6 +1,7 @@
 'use client'
 
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
+import { useReducedMotion } from 'motion/react'
 import Reveal from '@/components/motion/Reveal'
 import { Stagger, StaggerItem } from '@/components/motion/Stagger'
 import SectionIntro from '@/components/ui/SectionIntro'
@@ -43,7 +44,7 @@ const PILLAR_SVG = {
           <g className="wave w3"><circle cx="38" cy="14" r="4.2" /><path d="M46 32c0-5-3.5-8-8-8-2.2 0-4 .7-5.4 2" /></g>
         </g>
         <text className="label" x="200" y="128">Collective Action</text>
-        <text className="tag" x="200" y="143">Change isn’t achieved alone.</text>
+        {/* <text className="tag" x="200" y="143">Change isn’t achieved alone.</text> */}
       </g>
     </g>
   ),
@@ -61,8 +62,8 @@ const PILLAR_SVG = {
         </g>
         <text className="label" x="110" y="268">Conversational</text>
         <text className="label" x="110" y="282">Discourse</text>
-        <text className="tag" x="110" y="298">Dialogue is how</text>
-        <text className="tag" x="110" y="309">awareness spreads.</text>
+        {/* <text className="tag" x="110" y="298">Dialogue is how</text> */}
+        {/* <text className="tag" x="110" y="309">awareness spreads.</text> */}
       </g>
     </g>
   ),
@@ -76,8 +77,8 @@ const PILLAR_SVG = {
         </g>
         <text className="label" x="286" y="268">Critical</text>
         <text className="label" x="286" y="282">Outlook</text>
-        <text className="tag" x="286" y="298">Questioning builds</text>
-        <text className="tag" x="286" y="309">a just society.</text>
+        {/* <text className="tag" x="286" y="298">Questioning builds</text> */}
+        {/* <text className="tag" x="286" y="309">a just society.</text> */}
       </g>
     </g>
   ),
@@ -86,7 +87,25 @@ const PILLAR_SVG = {
 export default function OurApproachSection() {
   const [hovered, setHovered] = useState(null)
   const [locked, setLocked] = useState(null)
-  const activeKey = locked ?? hovered
+  const [scrollActive, setScrollActive] = useState(null)
+  const pillarRefs = useRef({})
+  const reduceMotion = useReducedMotion()
+  const activeKey = locked ?? hovered ?? scrollActive
+
+  useEffect(() => {
+    if (reduceMotion || !window.matchMedia('(min-width: 768px)').matches) return undefined
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries.find((entry) => entry.isIntersecting)
+        if (visible) setScrollActive(visible.target.dataset.pillar)
+      },
+      { rootMargin: '-38% 0px -45% 0px', threshold: 0 },
+    )
+
+    Object.values(pillarRefs.current).filter(Boolean).forEach((node) => observer.observe(node))
+    return () => observer.disconnect()
+  }, [reduceMotion])
 
   // Paint the active pillar last, preserving the original stacking behaviour.
   const ordered = activeKey
@@ -97,11 +116,7 @@ export default function OurApproachSection() {
     <section id="approach" data-chapter className="overflow-hidden bg-surface-container-low px-gutter py-16 md:py-24">
       <div className="mx-auto max-w-7xl">
         <Reveal>
-          <SectionIntro
-            eyebrow="How we work"
-            title="Our Approach"
-            className="max-w-3xl"
-          />
+          <SectionIntro title="Our Approach" className="max-w-3xl" />
         </Reveal>
 
         <div className="mt-10 grid items-center gap-10 md:grid-cols-2 md:gap-14 lg:gap-20">
@@ -160,22 +175,18 @@ export default function OurApproachSection() {
             {pillars.map((pillar) => (
               <StaggerItem key={pillar.key} y={18}>
                 <div
+                  ref={(node) => { pillarRefs.current[pillar.key] = node }}
                   data-pillar={pillar.key}
-                  className={`grid grid-cols-[2rem_1fr] gap-4 border-b border-primary/20 py-6 ${
+                  className={`border-b border-primary/20 py-6 ${
                     activeKey && activeKey !== pillar.key ? 'cpg-dim' : ''
                   }`}
                 >
-                  <span className="pt-1 font-label-md text-[11px] tracking-[0.16em] text-primary/60">
-                    {pillar.number}
-                  </span>
-                  <div>
-                    <h3 className="font-headline-sm text-[1.55rem] leading-tight text-on-surface">
-                      {pillar.title}
-                    </h3>
-                    <p className="mt-2 font-body-md text-base leading-relaxed text-on-surface-variant">
-                      {pillar.description}
-                    </p>
-                  </div>
+                  <h3 className="font-headline-sm text-[1.45rem] leading-tight text-on-surface">
+                    {pillar.title}
+                  </h3>
+                  <p className="mt-2 max-w-xl font-body-md text-base leading-relaxed text-on-surface-variant">
+                    {pillar.description}
+                  </p>
                 </div>
               </StaggerItem>
             ))}

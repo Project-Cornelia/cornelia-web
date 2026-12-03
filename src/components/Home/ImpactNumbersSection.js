@@ -17,7 +17,7 @@ export default function ImpactNumbersSection() {
       <div className="mx-auto max-w-7xl">
         <div className="grid gap-10 lg:grid-cols-[0.65fr_1.5fr] lg:gap-16">
           <Reveal>
-            <SectionIntro eyebrow="The change so far" title="Our Impact" />
+            <SectionIntro title="Our Impact" />
           </Reveal>
 
           <Stagger className="grid gap-7 sm:grid-cols-3 sm:gap-0">
