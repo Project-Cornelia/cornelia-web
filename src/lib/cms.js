@@ -197,3 +197,55 @@ export async function getInitiatives() {
     return []
   }
 }
+
+function normalizeAnnualReport(doc) {
+  return {
+    id: doc.id,
+    title: doc.title ?? '',
+    year: doc.year ?? null,
+    link: doc.link ?? '',
+  }
+}
+
+export async function getAnnualReports() {
+  try {
+    const payload = await getPayloadInstance()
+    const { docs, totalDocs } = await payload.find({
+      collection: 'annual-reports',
+      limit: 200,
+      sort: '-year',
+    })
+    if (totalDocs === 0) return readJSON('annual-reports.json').then(d => d.map(normalizeAnnualReport))
+    return docs.map(normalizeAnnualReport)
+  } catch {
+    return readJSON('annual-reports.json').then(d => d.map(normalizeAnnualReport))
+  }
+}
+
+function normalizeOpenPosition(doc) {
+  return {
+    id: doc.id,
+    title: doc.title ?? '',
+    location: doc.location ?? '',
+    type: doc.type ?? '',
+    status: doc.status ?? 'Active',
+    description: doc.description ?? '',
+    applyLink: doc.applyLink ?? '',
+    order: doc.order ?? 0,
+  }
+}
+
+export async function getOpenPositions() {
+  try {
+    const payload = await getPayloadInstance()
+    const { docs, totalDocs } = await payload.find({
+      collection: 'open-positions',
+      limit: 200,
+      sort: 'order',
+    })
+    if (totalDocs === 0) return readJSON('open-positions.json').then(d => d.map(normalizeOpenPosition))
+    return docs.map(normalizeOpenPosition)
+  } catch {
+    return readJSON('open-positions.json').then(d => d.map(normalizeOpenPosition))
+  }
+}

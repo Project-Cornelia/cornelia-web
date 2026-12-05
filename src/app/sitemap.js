@@ -18,6 +18,7 @@ export default async function sitemap() {
     { path: '/our-work', changeFrequency: 'monthly', priority: 0.8 },
     { path: '/initiatives', changeFrequency: 'weekly', priority: 0.8 },
     { path: '/resources', changeFrequency: 'weekly', priority: 0.9 },
+    { path: '/get-involved', changeFrequency: 'monthly', priority: 0.8 },
     { path: '/members', changeFrequency: 'monthly', priority: 0.7 },
     { path: '/contact', changeFrequency: 'yearly', priority: 0.8 },
     { path: '/donations', changeFrequency: 'monthly', priority: 0.7 },

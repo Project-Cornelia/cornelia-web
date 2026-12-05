@@ -12,6 +12,7 @@ const navLinks = [
   { href: '/about', label: 'About' },
   { href: '/initiatives', label: 'Initiatives' },
   { href: '/resources', label: 'Resources' },
+  // { href: '/get-involved', label: 'Get Involved' },
 ]
 
 export default function Header() {
@@ -94,7 +95,7 @@ export default function Header() {
 
           <div className="flex items-center gap-2">
             <Button asChild size="sm" className="hidden rounded-full px-6 sm:inline-flex">
-              <Link href="/contact">Get Involved</Link>
+              <Link href="/get-involved">Get Involved</Link>
             </Button>
             <button
               type="button"
@@ -143,7 +144,7 @@ export default function Header() {
               ))}
             </div>
             <Button asChild size="lg" className="mt-8 w-fit">
-              <Link href="/contact" onClick={() => setIsOpen(false)}>
+              <Link href="/get-involved" onClick={() => setIsOpen(false)}>
                 Get Involved ↗
               </Link>
             </Button>
