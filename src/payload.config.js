@@ -297,6 +297,20 @@ export default buildConfig({
       fields: [
         { name: 'name', type: 'text', required: true },
         { name: 'email', type: 'text', required: true },
+        {
+          name: 'interest',
+          type: 'select',
+          options: [
+            'Donate',
+            'Corporate Partnership & CSR',
+            'Government & NGO/CSO Partnership',
+            'Philanthropy',
+            'Sponsor a Case / Project / Journey',
+            'Career / Open Position',
+            'Volunteer / Intern',
+          ],
+          admin: { description: 'How the person wants to get involved' },
+        },
         { name: 'subject', type: 'text', required: false },
         { name: 'message', type: 'textarea', required: true },
         {
@@ -318,6 +332,70 @@ export default buildConfig({
         ],
       },
       timestamps: true, // Automatically logs the exact date and time it was sent
+    },
+    {
+      slug: 'annual-reports',
+      labels: {
+        singular: 'Annual Report',
+        plural: 'Annual Reports',
+      },
+      admin: {
+        useAsTitle: 'title',
+        defaultColumns: ['title', 'year', 'link'],
+        description:
+          'Public annual impact and financial reports. Each report links to a PDF (e.g. Google Drive).',
+      },
+      access: {
+        create: ({ req: { user } }) => Boolean(user),
+        read: () => true,
+        update: ({ req: { user } }) => Boolean(user),
+        delete: ({ req: { user } }) => Boolean(user),
+      },
+      fields: [
+        { name: 'title', type: 'text', required: true },
+        { name: 'year', type: 'number', required: true },
+        { name: 'link', type: 'text', required: true },
+      ],
+    },
+    {
+      slug: 'open-positions',
+      labels: {
+        singular: 'Open Position',
+        plural: 'Open Positions',
+      },
+      admin: {
+        useAsTitle: 'title',
+        defaultColumns: ['title', 'location', 'type', 'status', 'order'],
+        description:
+          'Current job openings at Project Cornelia. Shown on the Get Involved page under Work With Us.',
+      },
+      access: {
+        create: ({ req: { user } }) => Boolean(user),
+        read: () => true,
+        update: ({ req: { user } }) => Boolean(user),
+        delete: ({ req: { user } }) => Boolean(user),
+      },
+      fields: [
+        { name: 'title', type: 'text', required: true },
+        { name: 'location', type: 'text', required: true },
+        {
+          name: 'type',
+          type: 'select',
+          required: true,
+          options: ['Full Time', 'Part Time', 'Remote', 'Hybrid'],
+          defaultValue: 'Full Time',
+        },
+        {
+          name: 'status',
+          type: 'select',
+          required: true,
+          options: ['Active', 'Closed', 'Filled'],
+          defaultValue: 'Active',
+        },
+        { name: 'description', type: 'textarea', required: true },
+        { name: 'applyLink', type: 'text', required: false },
+        { name: 'order', type: 'number', admin: { description: 'Display order' } },
+      ],
     }
   ],
   globals: [],

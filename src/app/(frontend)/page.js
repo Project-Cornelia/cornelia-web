@@ -1,6 +1,7 @@
 import Header from '@/components/Header'
 import HeroSection from '@/components/Home/HeroSection'
 import ImpactNumbersSection from '@/components/Home/ImpactNumbersSection'
+import RegionalMap from '@/components/Home/RegionalMap'
 import OurApproachSection from '@/components/Home/OurApproachSection'
 import PartnersSection from '@/components/Home/PartnersSection'
 import CorneliaStorySection from '@/components/Home/CorneliaStorySection'
@@ -17,6 +18,7 @@ export default function Home() {
         <JourneyProgress />
         <HeroSection />
         <ImpactNumbersSection />
+        <RegionalMap />
         <OurApproachSection />
         <PartnersSection />
         <CorneliaStorySection />

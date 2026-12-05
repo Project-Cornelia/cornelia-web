@@ -531,3 +531,546 @@ h3 {
     @apply font-sans;
   }
 }
+
+/* ===== Regional impact map (cmap) ===== */
+.cmap {
+  --cmap-primary: #785249;
+  --cmap-primary-deep: #5f3f38;
+  --cmap-ink: #1b1c1a;
+  --cmap-ink-soft: #504441;
+  --cmap-line: rgba(120, 82, 73, 0.14);
+  margin-top: 2.5rem;
+  overflow: hidden;
+  border: 1px solid var(--cmap-line);
+  border-radius: 18px;
+  background: #fdfcf9;
+  box-shadow: 0 24px 70px -36px rgba(47, 37, 34, 0.28);
+  font-family: var(--font-sans), Arial, sans-serif;
+  color: var(--cmap-ink);
+}
+
+.cmap-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+}
+
+.cmap-stage {
+  position: relative;
+  min-height: 540px;
+  padding: 20px;
+  overflow: hidden;
+  background:
+    radial-gradient(120% 90% at 20% 8%, rgba(120, 82, 73, 0.07), transparent 58%),
+    radial-gradient(90% 80% at 88% 92%, rgba(66, 97, 92, 0.06), transparent 60%);
+}
+
+.cmap-stage::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: radial-gradient(rgba(120, 82, 73, 0.16) 0.6px, transparent 0.6px);
+  background-size: 22px 22px;
+  opacity: 0.35;
+  -webkit-mask-image: radial-gradient(75% 70% at 50% 45%, #000 30%, transparent 100%);
+  mask-image: radial-gradient(75% 70% at 50% 45%, #000 30%, transparent 100%);
+}
+
+.cmap-stage svg {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 500px;
+  overflow: visible;
+  -webkit-mask-image: linear-gradient(to bottom, #000 0, #000 84%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 0, #000 84%, transparent 100%);
+}
+
+.cmap .st {
+  cursor: pointer;
+  outline: none;
+  transition: fill 0.25s ease, stroke 0.25s ease, opacity 0.25s ease;
+}
+
+.cmap .ctx {
+  fill: #eeebe2;
+  stroke: #f8f6f1;
+  stroke-width: 0.8;
+}
+
+.cmap .inbase {
+  fill: #f3efe6;
+  stroke: #e4dfd3;
+  stroke-width: 0.9;
+}
+
+.cmap .sa {
+  fill: #eae6db;
+  stroke: #f7f5ef;
+  stroke-width: 0.8;
+}
+
+.cmap .st.on {
+  fill: var(--cmap-primary);
+  stroke: #fdfcf9;
+  stroke-width: 1.4;
+}
+
+.cmap .st.on:hover,
+.cmap .st.on:focus-visible {
+  fill: #936a60;
+}
+
+.cmap .st.on.is-active {
+  fill: var(--cmap-primary-deep);
+}
+
+.cmap .st.lite {
+  fill: #edd9d1;
+  stroke: #fdfcf9;
+  stroke-width: 1.2;
+}
+
+.cmap .st.lite:hover,
+.cmap .st.lite:focus-visible {
+  fill: #e4c8be;
+}
+
+.cmap .st.lite.is-active {
+  fill: #d9b3a7;
+}
+
+.cmap.is-dim .st.on:not(.is-active),
+.cmap.is-dim .st.lite:not(.is-active) {
+  opacity: 0.72;
+}
+
+.cmap .lbl {
+  font-family: var(--font-sans), Arial, sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-anchor: middle;
+  pointer-events: none;
+  user-select: none;
+}
+
+.cmap .lbl-on {
+  fill: #fffaf9;
+}
+
+.cmap .lbl-lite {
+  fill: #8a5f54;
+}
+
+.cmap .lbl-ctx {
+  fill: #b3a89f;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+}
+
+.cmap .lbl-india {
+  fill: #cfc7bc;
+  font-size: 22px;
+  font-weight: 500;
+  letter-spacing: 0.5em;
+}
+
+.cmap .lbl-sm {
+  font-size: 9.5px;
+  letter-spacing: 0.1em;
+}
+
+.cmap .pin {
+  cursor: pointer;
+  outline: none;
+}
+
+.cmap .pin .halo {
+  fill: rgba(120, 82, 73, 0.18);
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: cmap-pulse 2.8s ease-out infinite;
+}
+
+.cmap .pin .dot {
+  fill: #fffaf9;
+  stroke: var(--cmap-primary-deep);
+  stroke-width: 2.4;
+}
+
+.cmap .pin:hover .dot {
+  fill: #ffdad2;
+}
+
+.cmap .pin.is-active .dot {
+  fill: #ffdad2;
+  stroke: #4a302b;
+}
+
+.cmap .pin.is-active .halo {
+  animation-duration: 1.6s;
+}
+
+.cmap.is-dim .pin:not(.is-active) {
+  opacity: 0.7;
+}
+
+.cmap .pin-lbl {
+  fill: #4c3a34;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-anchor: middle;
+  pointer-events: none;
+}
+
+.cmap .pin-lbl.light {
+  fill: #fffaf9;
+}
+
+.cmap .pin-lbl.right {
+  text-anchor: start;
+}
+
+@keyframes cmap-pulse {
+  0% {
+    transform: scale(0.55);
+    opacity: 0.9;
+  }
+  70% {
+    transform: scale(1.7);
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+.cmap-tip {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 4;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 11px;
+  border-radius: 7px;
+  background: #1b1c1a;
+  color: #fff;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  max-width: min(320px, 82vw);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  pointer-events: none;
+  opacity: 0;
+  transform: translate(-50%, -140%);
+  transition: opacity 0.15s ease;
+  box-shadow: 0 10px 24px -12px rgba(0, 0, 0, 0.5);
+}
+
+.cmap-tip.on {
+  opacity: 1;
+}
+
+.cmap-tip i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #edbbaf;
+}
+
+.cmap-tip i.planned {
+  background: #c7eae2;
+}
+
+.cmap-foot {
+  position: absolute;
+  left: 22px;
+  right: 22px;
+  bottom: 14px;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  color: #7a6b64;
+  font-size: 11px;
+}
+
+.cmap-key {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.cmap-key span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.cmap-key b {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+}
+
+.cmap-key .k-on {
+  background: var(--cmap-primary);
+}
+
+.cmap-key .k-planned {
+  background: #edd9d1;
+  border: 1px solid #c99e93;
+}
+
+.cmap-key .k-ctx {
+  background: #eae6db;
+  border: 1px solid #d8d1c3;
+}
+
+.cmap-hint {
+  color: #a1928b;
+}
+
+.cmap-panel {
+  display: flex;
+  flex-direction: column;
+  padding: 30px 30px 26px;
+  border-left: 1px solid var(--cmap-line);
+  background: #f7f5ef;
+}
+
+.cmap-panel-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 24px;
+}
+
+.cmap .badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: rgba(120, 82, 73, 0.1);
+  color: var(--cmap-primary);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.cmap .badge::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.cmap .badge.planned {
+  background: rgba(66, 97, 92, 0.1);
+  color: #42615c;
+}
+
+.cmap-reset {
+  border: 0;
+  padding: 4px 0;
+  background: none;
+  color: #8a7b74;
+  font: inherit;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease, color 0.2s ease;
+}
+
+.cmap-reset:hover {
+  color: var(--cmap-primary);
+}
+
+.cmap-reset.show {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.cmap-title {
+  margin: 18px 0 0;
+  font-family: var(--font-display), Georgia, serif;
+  font-size: 34px;
+  font-weight: 500;
+  line-height: 1.08;
+  letter-spacing: -0.015em;
+}
+
+.cmap-desc {
+  margin: 12px 0 0;
+  color: #5f544e;
+  font-size: 14.5px;
+  line-height: 1.65;
+}
+
+.cmap-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-top: 26px;
+}
+
+.cmap .metric {
+  padding: 14px 12px;
+  border: 1px solid rgba(120, 82, 73, 0.1);
+  border-radius: 10px;
+  background: #fdfcf9;
+}
+
+.cmap .metric b {
+  display: block;
+  font-family: var(--font-display), Georgia, serif;
+  font-size: 26px;
+  font-weight: 500;
+  line-height: 1;
+  color: var(--cmap-primary);
+}
+
+.cmap .metric span {
+  display: block;
+  margin-top: 8px;
+  color: #7a6b64;
+  font-size: 10.5px;
+  line-height: 1.35;
+  letter-spacing: 0.02em;
+}
+
+.cmap-divider {
+  height: 1px;
+  margin: 26px 0 20px;
+  background: rgba(120, 82, 73, 0.12);
+}
+
+.cmap-sub {
+  margin: 0 0 12px;
+  color: #8a7b74;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.cmap .pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.cmap .pill {
+  padding: 7px 11px;
+  border: 1px solid rgba(120, 82, 73, 0.18);
+  border-radius: 999px;
+  background: transparent;
+  color: #5f544e;
+  font: inherit;
+  font-size: 11.5px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+.cmap .pill:hover {
+  border-color: rgba(120, 82, 73, 0.45);
+  color: var(--cmap-primary);
+}
+
+.cmap .pill.active {
+  border-color: var(--cmap-primary);
+  background: var(--cmap-primary);
+  color: #fffaf9;
+}
+
+.cmap .pill.lite {
+  border-style: dashed;
+  color: #8a5f54;
+}
+
+.cmap .pill.lite.active {
+  border-style: solid;
+  border-color: #42615c;
+  background: #42615c;
+  color: #f6fbf9;
+}
+
+.cmap-quote {
+  margin-top: 24px;
+  padding: 16px 18px;
+  border: 1px solid rgba(120, 82, 73, 0.1);
+  border-radius: 12px;
+  background: rgba(120, 82, 73, 0.055);
+}
+
+.cmap-quote p {
+  margin: 0;
+  font-family: var(--font-display), Georgia, serif;
+  font-size: 15px;
+  font-style: italic;
+  line-height: 1.5;
+  color: #5f544e;
+}
+
+.cmap-quote span {
+  display: block;
+  margin-top: 8px;
+  color: #8a7b74;
+  font-size: 10.5px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.cmap-note {
+  margin-top: auto;
+  padding-top: 22px;
+  color: #a1928b;
+  font-size: 10.5px;
+  letter-spacing: 0.02em;
+}
+
+@media (max-width: 900px) {
+  .cmap-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .cmap-panel {
+    border-top: 1px solid var(--cmap-line);
+    border-left: 0;
+  }
+
+  .cmap-stage {
+    min-height: 430px;
+  }
+
+  .cmap-stage svg {
+    min-height: 390px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cmap .pin .halo {
+    animation: none;
+    opacity: 0.35;
+  }
+}
