@@ -35,7 +35,7 @@ export default function ParallaxImage({ src, alt, className = '', sizes = '50vw'
           fill
           priority={priority}
           sizes={sizes}
-          className="object-cover"
+          className="object-cover object-top"
         />
       </motion.div>
     </div>
