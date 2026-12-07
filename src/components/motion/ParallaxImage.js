@@ -26,7 +26,7 @@ export default function ParallaxImage({ src, alt, className = '', sizes = '50vw'
   return (
     <div ref={ref} className={`relative overflow-hidden ${className}`}>
       <motion.div
-        className="absolute -inset-y-10 inset-x-0"
+        className="absolute inset-x-0 top-0 -bottom-10"
         style={reduceMotion ? { y: 0 } : { y, scale, filter, clipPath }}
       >
         <Image
