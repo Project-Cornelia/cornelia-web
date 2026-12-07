@@ -584,8 +584,8 @@ h3 {
   height: 100%;
   min-height: 500px;
   overflow: visible;
-  -webkit-mask-image: linear-gradient(to bottom, #000 0, #000 84%, transparent 100%);
-  mask-image: linear-gradient(to bottom, #000 0, #000 84%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to bottom, #000 0, #000 96%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 0, #000 96%, transparent 100%);
 }
 
 .cmap .st {
@@ -600,10 +600,25 @@ h3 {
   stroke-width: 0.8;
 }
 
-.cmap .inbase {
+.cmap .st-base {
   fill: #f3efe6;
-  stroke: #e4dfd3;
-  stroke-width: 0.9;
+  stroke: #ded8ca;
+  stroke-width: 0.6;
+  cursor: pointer;
+  outline: none;
+  transition: fill 0.25s ease, opacity 0.25s ease;
+}
+
+.cmap .st-base:hover {
+  fill: #ece5d6;
+}
+
+.cmap .st-base.is-active {
+  fill: #ece5d6;
+}
+
+.cmap.is-dim .st-base:not(.is-active) {
+  opacity: 0.72;
 }
 
 .cmap .sa {
@@ -827,6 +842,11 @@ h3 {
 
 .cmap-key .k-on {
   background: var(--cmap-primary);
+}
+
+.cmap-key .k-base {
+  background: #f3efe6;
+  border: 1px solid #ded8ca;
 }
 
 .cmap-key .k-planned {
