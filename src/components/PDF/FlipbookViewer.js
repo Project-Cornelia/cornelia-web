@@ -24,6 +24,7 @@ export default function FlipbookViewer({ pdfUrl, title = 'Document' }) {
 
   const stageRef = useRef(null)
   const viewerRef = useRef(null)
+  const touchStartRef = useRef(null)
   const reduceMotion = useReducedMotion()
 
   const [pageWidth, setPageWidth] = useState(760)
@@ -95,8 +96,23 @@ export default function FlipbookViewer({ pdfUrl, title = 'Document' }) {
     return () => window.removeEventListener('keydown', onKeyDown)
   }, [mode, isFullscreen, viewerFocused, goNext, goPrev])
 
-  const toggleFullscreen = useCallback(() => {
-    if (document.fullscreenElement) {
+  const onTouchStart = useCallback((event) => {
+    if (mode !== 'flip') return
+    touchStartRef.current = { x: event.touches[0].clientX, y: event.touches[0].clientY }
+  }, [mode])
+
+  const onTouchEnd = useCallback((event) => {
+    if (mode !== 'flip' || !touchStartRef.current) return
+    const start = touchStartRef.current
+    touchStartRef.current = null
+    const dx = event.changedTouches[0].clientX - start.x
+    const dy = event.changedTouches[0].clientY - start.y
+    if (Math.abs(dx) < 50 || Math.abs(dx) < Math.abs(dy)) return
+    if (dx < 0) goNext()
+    else goPrev()
+  }, [mode, goNext, goPrev])
+
+  const toggleFullscreen = useCallback(() => {    if (document.fullscreenElement) {
       document.exitFullscreen().catch(() => {})
     } else {
       stageRef.current?.requestFullscreen?.().catch(() => {})
@@ -185,7 +201,12 @@ export default function FlipbookViewer({ pdfUrl, title = 'Document' }) {
       </div>
 
       {/* Viewer */}
-      <div ref={stageRef} className="bg-surface-container/40 px-4 py-8 md:px-10 md:py-10">
+      <div
+        ref={stageRef}
+        onTouchStart={onTouchStart}
+        onTouchEnd={onTouchEnd}
+        className="bg-surface-container/40 px-4 py-8 md:px-10 md:py-10"
+      >
         <Document
           file={pdfUrl}
           onLoadSuccess={onLoadSuccess}
