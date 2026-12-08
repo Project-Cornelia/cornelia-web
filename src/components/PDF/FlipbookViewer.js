@@ -20,8 +20,10 @@ export default function FlipbookViewer({ pdfUrl, title = 'Document' }) {
   const [direction, setDirection] = useState(1)
   const [error, setError] = useState(null)
   const [isFullscreen, setIsFullscreen] = useState(false)
+  const [viewerFocused, setViewerFocused] = useState(false)
 
   const stageRef = useRef(null)
+  const viewerRef = useRef(null)
   const reduceMotion = useReducedMotion()
 
   const [pageWidth, setPageWidth] = useState(760)
@@ -40,6 +42,21 @@ export default function FlipbookViewer({ pdfUrl, title = 'Document' }) {
     const onFsChange = () => setIsFullscreen(Boolean(document.fullscreenElement))
     document.addEventListener('fullscreenchange', onFsChange)
     return () => document.removeEventListener('fullscreenchange', onFsChange)
+  }, [])
+
+  useEffect(() => {
+    const el = viewerRef.current
+    if (!el) return undefined
+    const onFocusIn = () => setViewerFocused(true)
+    const onFocusOut = (event) => {
+      if (!el.contains(event.relatedTarget)) setViewerFocused(false)
+    }
+    el.addEventListener('focusin', onFocusIn)
+    el.addEventListener('focusout', onFocusOut)
+    return () => {
+      el.removeEventListener('focusin', onFocusIn)
+      el.removeEventListener('focusout', onFocusOut)
+    }
   }, [])
 
   const onLoadSuccess = useCallback(({ numPages }) => {
@@ -61,6 +78,22 @@ export default function FlipbookViewer({ pdfUrl, title = 'Document' }) {
     setDirection(-1)
     setPageNumber((p) => p - 1)
   }, [pageNumber])
+
+  useEffect(() => {
+    const onKeyDown = (event) => {
+      if (mode !== 'flip') return
+      if (!isFullscreen && !viewerFocused) return
+      if (event.key === 'ArrowRight') {
+        event.preventDefault()
+        goNext()
+      } else if (event.key === 'ArrowLeft') {
+        event.preventDefault()
+        goPrev()
+      }
+    }
+    window.addEventListener('keydown', onKeyDown)
+    return () => window.removeEventListener('keydown', onKeyDown)
+  }, [mode, isFullscreen, viewerFocused, goNext, goPrev])
 
   const toggleFullscreen = useCallback(() => {
     if (document.fullscreenElement) {
@@ -92,7 +125,14 @@ export default function FlipbookViewer({ pdfUrl, title = 'Document' }) {
   const canGoNext = numPages ? pageNumber < numPages : false
 
   return (
-    <div className="overflow-hidden rounded-xl border border-primary/15 bg-card/60">
+    <div
+      ref={viewerRef}
+      role="region"
+      aria-label={`${title} viewer`}
+      aria-keyshortcuts="ArrowLeft ArrowRight"
+      tabIndex={0}
+      className="overflow-hidden rounded-xl border border-primary/15 bg-card/60 outline-none focus-visible:ring-2 focus-visible:ring-primary/40 focus-visible:ring-offset-2 focus-visible:ring-offset-surface"
+    >
       {/* Toolbar */}
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-primary/10 px-4 py-3 md:px-6">
         <div className="flex rounded-full border border-primary/15 bg-surface p-1" role="group" aria-label="View mode">
