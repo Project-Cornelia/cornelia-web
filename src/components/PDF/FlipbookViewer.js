@@ -281,8 +281,8 @@ export default function FlipbookViewer({ pdfUrl, title = 'Document' }) {
           suspense={false}
         >
           {mode === 'flip' ? (
-            <div className="relative mx-auto [perspective:2000px]">
-              <AnimatePresence initial={false} mode="popLayout" custom={direction}>
+            <div className="mx-auto grid w-fit [perspective:2000px]">
+              <AnimatePresence initial={false} mode="sync" custom={direction}>
                 <motion.div
                   key={pageNumber}
                   custom={direction}
@@ -291,7 +291,7 @@ export default function FlipbookViewer({ pdfUrl, title = 'Document' }) {
                   exit={reduceMotion ? { opacity: 0 } : { rotateY: direction >= 0 ? -90 : 90, opacity: 0 }}
                   transition={reduceMotion ? { duration: 0 } : { duration: 0.6, ease: [0.4, 0, 0.2, 1] }}
                   style={{ transformOrigin: direction >= 0 ? 'left center' : 'right center' }}
-                  className="mx-auto w-fit [backface-visibility:hidden] [transform-style:preserve-3d]"
+                  className="col-start-1 row-start-1 w-fit justify-self-center [backface-visibility:hidden] [transform-style:preserve-3d]"
                 >
                   <Page
                     pageNumber={pageNumber}
