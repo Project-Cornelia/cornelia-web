@@ -1,5 +1,5 @@
 import { RootPage } from '@payloadcms/next/views'
-import config from '@/payload.config.js'
+import config from '@/payload.config.mjs'
 import { importMap } from '../importMap'
 
 export const dynamic = 'force-dynamic'

@@ -31,6 +31,19 @@ export default function ToolkitsSection({ resources = [], loading = false }) {
     [resources, activeCategory, activeType],
   )
 
+  const viewResources = useMemo(
+    () =>
+      filteredResources.map((resource) => ({
+        ...resource,
+        href: resource.slug ? `/resources/toolkits/${resource.slug}` : resource.downloadUrl || '#',
+        external: !resource.slug,
+        linkLabel: resource.slug ? 'Read' : 'Download',
+        secondaryHref: resource.downloadUrl,
+        secondaryLabel: 'Download PDF',
+      })),
+    [filteredResources],
+  )
+
   return (
     <div className="bg-surface">
       <section className="mx-auto max-w-7xl px-gutter pb-8 pt-16 md:pb-10 md:pt-20">
@@ -91,7 +104,7 @@ export default function ToolkitsSection({ resources = [], loading = false }) {
 
       <ResourcesGrid
         loading={loading}
-        filteredResources={filteredResources}
+        filteredResources={viewResources}
         emptyMessage="No toolkits match these filters yet."
       />
     </div>

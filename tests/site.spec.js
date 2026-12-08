@@ -46,6 +46,7 @@ test('all resource tabs share the same library layout and links', async ({ page 
 
   await page.getByRole('tab', { name: /^Toolkits/ }).click()
   await expect(page.getByText('Featured resource')).toBeVisible()
+  await expect(page.getByRole('link', { name: /Read/ }).first()).toHaveAttribute('href', /^\/resources\/toolkits\//)
   await expect(page.getByRole('link', { name: /Download/ }).first()).toHaveAttribute('target', '_blank')
 })
 
@@ -56,6 +57,7 @@ test('resource tabs and toolkit filters work', async ({ page }) => {
   await page.goto('/resources')
   await page.getByRole('tab', { name: /^Toolkits/ }).click()
   await expect(page.getByText('Featured resource')).toBeVisible()
+  await expect(page.getByRole('link', { name: /Read/ }).first()).toHaveAttribute('href', /^\/resources\/toolkits\//)
   await expect(page.getByRole('link', { name: /Download/ }).first()).toHaveAttribute('target', '_blank')
   await page.getByRole('button', { name: 'Policy', exact: true }).click()
   await expect(page.locator('output')).toContainText('1')

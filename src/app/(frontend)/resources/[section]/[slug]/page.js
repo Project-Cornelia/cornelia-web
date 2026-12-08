@@ -4,18 +4,24 @@ import Footer from '@/components/Footer'
 import ArticleHero from '@/components/Article/ArticleHero'
 import ArticleContent from '@/components/Article/ArticleContent'
 import ResearchReport from '@/components/Article/ResearchReport'
+import ToolkitDetail from '@/components/Resources/ToolkitDetail'
 import RelatedArticles from '@/components/Article/RelatedArticles'
-import { getPublicationBySlug, getPublications } from '@/lib/cms'
+import { getPublicationBySlug, getPublications, getResourceBySlug } from '@/lib/cms'
 import { RESOURCE_SECTION_KEYS } from '@/lib/resourceSections'
 
-function isArticleSection(section) {
-  return RESOURCE_SECTION_KEYS.includes(section) && section !== 'toolkits'
-}
-
 export async function generateMetadata({ params }) {
-  const { slug } = await params
-  const article = await getPublicationBySlug(slug)
+  const { section, slug } = await params
 
+  if (section === 'toolkits') {
+    const resource = await getResourceBySlug(slug)
+    if (!resource) return {}
+    return {
+      title: `${resource.title} | Project Cornelia`,
+      description: resource.description,
+    }
+  }
+
+  const article = await getPublicationBySlug(slug)
   if (!article) return {}
 
   return {
@@ -32,7 +38,22 @@ export async function generateMetadata({ params }) {
 export default async function ResourceArticlePage({ params }) {
   const { section, slug } = await params
 
-  if (!isArticleSection(section)) notFound()
+  if (!RESOURCE_SECTION_KEYS.includes(section)) notFound()
+
+  if (section === 'toolkits') {
+    const resource = await getResourceBySlug(slug)
+    if (!resource) notFound()
+
+    return (
+      <>
+        <Header />
+        <main className="pt-44 pb-section-padding-desktop bg-surface">
+          <ToolkitDetail resource={resource} />
+        </main>
+        <Footer />
+      </>
+    )
+  }
 
   const article = await getPublicationBySlug(slug)
   if (!article || article.section !== section) notFound()

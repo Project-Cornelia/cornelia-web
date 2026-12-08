@@ -2,7 +2,7 @@ import { buildConfig } from 'payload'
 import { sqliteAdapter } from '@payloadcms/db-sqlite'
 import { lexicalEditor } from '@payloadcms/richtext-lexical'
 import { cloudStoragePlugin } from '@payloadcms/plugin-cloud-storage'
-import { cloudinaryAdapter } from './cloudinaryAdapter.js'
+import { cloudinaryAdapter } from './cloudinaryAdapter.mjs'
 
 export default buildConfig({
   admin: {
@@ -88,7 +88,16 @@ export default buildConfig({
           type: 'text',
           admin: {
             description:
-              'External link to the full PDF (e.g., a Google Drive public share link). Shown for research reports.',
+              'External link to the full PDF (e.g., a Google Drive public share link). Used as a fallback when no PDF file is uploaded.',
+          },
+        },
+        {
+          name: 'pdf',
+          type: 'upload',
+          relationTo: 'documents',
+          admin: {
+            description:
+              'Upload the full PDF. It is rendered in the in-site flipbook viewer. Takes precedence over the external pdfUrl.',
           },
         },
         {
@@ -128,6 +137,15 @@ export default buildConfig({
       },
       fields: [
         { name: 'title', type: 'text', required: true },
+        {
+          name: 'slug',
+          type: 'text',
+          unique: true,
+          admin: {
+            description:
+              'URL slug for the toolkit detail page (e.g. "legal-aid-handbook"). Optional — if left blank, the toolkit links out to its download link instead.',
+          },
+        },
         { name: 'description', type: 'textarea', required: true },
         {
           name: 'emoji',
@@ -147,6 +165,15 @@ export default buildConfig({
           options: ['PDF', 'Video', 'Article', 'Guide', 'Toolkit', 'Other'],
         },
         { name: 'downloadUrl', type: 'text', required: true },
+        {
+          name: 'pdf',
+          type: 'upload',
+          relationTo: 'documents',
+          admin: {
+            description:
+              'Upload the full PDF. It is rendered in the in-site flipbook viewer. Takes precedence over downloadUrl.',
+          },
+        },
         {
           name: 'year',
           type: 'number',
@@ -265,6 +292,29 @@ export default buildConfig({
           },
         },
         { name: 'order', type: 'number', admin: { description: 'Display order' } },
+      ],
+    },
+    {
+      slug: 'documents',
+      labels: {
+        singular: 'Document',
+        plural: 'Documents',
+      },
+      upload: {
+        mimeTypes: ['application/pdf'],
+      },
+      admin: {
+        useAsTitle: 'filename',
+        description: 'PDF files rendered in the in-site flipbook viewer.',
+      },
+      access: {
+        create: ({ req: { user } }) => Boolean(user),
+        read: () => true, // Public can read document files
+        update: ({ req: { user } }) => Boolean(user),
+        delete: ({ req: { user } }) => Boolean(user),
+      },
+      fields: [
+        { name: 'alt', type: 'text' },
       ],
     },
     {
@@ -407,7 +457,11 @@ export default buildConfig({
     cloudStoragePlugin({
       collections: {
         media: {
-          adapter: cloudinaryAdapter,
+          adapter: () => cloudinaryAdapter('image'),
+          disableLocalStorage: true,
+        },
+        documents: {
+          adapter: () => cloudinaryAdapter('raw'),
           disableLocalStorage: true,
         },
       },

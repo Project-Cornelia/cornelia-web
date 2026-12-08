@@ -1,5 +1,5 @@
 import { RootLayout, handleServerFunctions } from '@payloadcms/next/layouts'
-import config from '@/payload.config.js'
+import config from '@/payload.config.mjs'
 import { importMap } from '../importMap'
 import '@payloadcms/next/css'
 

@@ -13,5 +13,5 @@ const nextConfig = {
 }
 
 export default withPayload(nextConfig, {
-  configPath: path.resolve(__dirname, './src/payload.config.js'),
+  configPath: path.resolve(__dirname, './src/payload.config.mjs'),
 })
