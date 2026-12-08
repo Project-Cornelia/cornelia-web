@@ -1,7 +1,7 @@
 import { getPayload } from 'payload'
 import { readFile } from 'fs/promises'
 import { join } from 'path'
-import config from '@/payload.config.js'
+import config from '@/payload.config.mjs'
 import { convertLexicalToHTML } from '@payloadcms/richtext-lexical/html'
 import { getPublicationSection } from './resourceSections.js'
 

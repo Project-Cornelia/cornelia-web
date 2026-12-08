@@ -2,7 +2,7 @@ import { buildConfig } from 'payload'
 import { sqliteAdapter } from '@payloadcms/db-sqlite'
 import { lexicalEditor } from '@payloadcms/richtext-lexical'
 import { cloudStoragePlugin } from '@payloadcms/plugin-cloud-storage'
-import { cloudinaryAdapter } from './cloudinaryAdapter.js'
+import { cloudinaryAdapter } from './cloudinaryAdapter.mjs'
 
 export default buildConfig({
   admin: {
@@ -457,11 +457,11 @@ export default buildConfig({
     cloudStoragePlugin({
       collections: {
         media: {
-          adapter: cloudinaryAdapter('image'),
+          adapter: () => cloudinaryAdapter('image'),
           disableLocalStorage: true,
         },
         documents: {
-          adapter: cloudinaryAdapter('raw'),
+          adapter: () => cloudinaryAdapter('raw'),
           disableLocalStorage: true,
         },
       },
