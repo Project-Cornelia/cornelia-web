@@ -137,7 +137,15 @@ export default buildConfig({
       },
       fields: [
         { name: 'title', type: 'text', required: true },
-        { name: 'slug', type: 'text', required: true, unique: true },
+        {
+          name: 'slug',
+          type: 'text',
+          unique: true,
+          admin: {
+            description:
+              'URL slug for the toolkit detail page (e.g. "legal-aid-handbook"). Optional — if left blank, the toolkit links out to its download link instead.',
+          },
+        },
         { name: 'description', type: 'textarea', required: true },
         {
           name: 'emoji',
