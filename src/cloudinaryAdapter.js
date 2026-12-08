@@ -6,16 +6,17 @@ cloudinary.config({
   api_secret: process.env.CLOUDINARY_API_SECRET,
 })
 
-export const cloudinaryAdapter = () => {
+export const cloudinaryAdapter = (resourceType = 'image') => {
   return {
-    name: 'cloudinary-custom-adapter',
-    
+    name: `cloudinary-custom-adapter-${resourceType}`,
+
     handleUpload: async ({ file }) => {
       return new Promise((resolve, reject) => {
         const uploadStream = cloudinary.uploader.upload_stream(
           {
             folder: 'foundation-media',
-            public_id: file.filename.replace(/\.[^/.]+$/, ""), 
+            resource_type: resourceType,
+            public_id: file.filename.replace(/\.[^/.]+$/, ""),
           },
           (error, result) => {
             if (error) return reject(error)
@@ -30,7 +31,7 @@ export const cloudinaryAdapter = () => {
     handleDelete: async ({ filename }) => {
       const publicId = `foundation-media/${filename.replace(/\.[^/.]+$/, "")}`
       try {
-        await cloudinary.uploader.destroy(publicId)
+        await cloudinary.uploader.destroy(publicId, { resource_type: resourceType })
       } catch (error) {
         console.error('Failed to clear file from Cloudinary:', error)
       }
@@ -38,7 +39,7 @@ export const cloudinaryAdapter = () => {
 
     generateFileURL: ({ file }) => file.url || '',
 
-    // FIX: Add staticHandler to intercept internal endpoint calls and redirect them to Cloudinary
+    // Intercept internal endpoint calls and redirect them to Cloudinary.
     staticHandler: async (req, { params }) => {
       try {
         const { filename } = req.routeParams || {};
@@ -46,9 +47,9 @@ export const cloudinaryAdapter = () => {
 
         // Generate the clean public ID matching your upload folder structure
         const publicId = `foundation-media/${filename.replace(/\.[^/.]+$/, "")}`;
-        
+
         // Construct the direct public URL pointing to Cloudinary
-        const cloudUrl = cloudinary.url(publicId, { secure: true });
+        const cloudUrl = cloudinary.url(publicId, { secure: true, resource_type: resourceType });
 
         // Send a 302 Redirect to the browser to fetch it from the cloud instead
         return Response.redirect(cloudUrl, 302);

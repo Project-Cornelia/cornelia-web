@@ -1,7 +1,9 @@
 import { formatDate } from '@/lib/formatDate'
+import FlipbookViewer from '@/components/PDF/FlipbookViewerLoader'
 
 export default function ResearchReport({ article }) {
-  const { title, subtitle, excerpt, aiNote, pdfUrl, authors = [], date } = article
+  const { title, subtitle, excerpt, aiNote, pdfUrl, pdf, authors = [], date } = article
+  const viewerPdf = pdf || pdfUrl
 
   return (
     <article className="mx-auto max-w-3xl px-gutter pt-20 pb-section-padding-desktop">
@@ -38,26 +40,11 @@ export default function ResearchReport({ article }) {
         </p>
       )}
 
-      {/* PDF button */}
-      {pdfUrl && (
-        <div className="mt-12">
-          <a
-            href={pdfUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-3 rounded-full bg-primary px-8 py-4 font-label-lg text-label-lg text-surface transition-colors hover:bg-primary/90"
-          >
-            Read the full report
-            <svg className="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth={2}
-                d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"
-              />
-            </svg>
-          </a>
-        </div>
+      {/* PDF viewer */}
+      {viewerPdf && (
+        <section className="mt-12">
+          <FlipbookViewer pdfUrl={viewerPdf} title={title} />
+        </section>
       )}
 
       {/* Authors */}

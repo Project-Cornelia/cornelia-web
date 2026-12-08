@@ -22,11 +22,11 @@ function lexicalToHTML(content) {
   }
 }
 
-function resolveImageUrl(image) {
-  if (!image) return null
-  if (typeof image === 'string') return image
-  if (image.url) return image.url
-  if (image.filename) return `/api/media/file/${image.filename}`
+function resolveUploadUrl(upload, collectionSlug = 'media') {
+  if (!upload) return null
+  if (typeof upload === 'string') return upload
+  if (upload.url) return upload.url
+  if (upload.filename) return `/api/${collectionSlug}/file/${upload.filename}`
   return null
 }
 
@@ -58,8 +58,9 @@ function normalizePublication(doc) {
       : [],
     excerpt: doc.excerpt ?? '',
     pdfUrl: doc.pdfUrl ?? '',
+    pdf: resolveUploadUrl(doc.pdf, 'documents'),
     aiNote: doc.aiNote ?? '',
-    image: resolveImageUrl(doc.image),
+    image: resolveUploadUrl(doc.image),
     content: html,
   }
 }
@@ -67,14 +68,16 @@ function normalizePublication(doc) {
 function normalizeResource(doc) {
   return {
     id: doc.id,
+    slug: doc.slug ?? '',
     title: doc.title,
     description: doc.description ?? '',
     emoji: doc.emoji ?? doc.icon ?? null,
     category: doc.category ?? '',
     type: doc.type ?? '',
     year: doc.year ?? null,
-    cover: resolveImageUrl(doc.cover),
+    cover: resolveUploadUrl(doc.cover),
     downloadUrl: doc.downloadUrl ?? '#',
+    pdf: resolveUploadUrl(doc.pdf, 'documents'),
   }
 }
 
@@ -85,7 +88,7 @@ function normalizeInitiative(doc) {
     emoji: doc.emoji ?? null,
     category: doc.category ?? '',
     description: doc.description ?? '',
-    cover: resolveImageUrl(doc.cover),
+    cover: resolveUploadUrl(doc.cover),
     atAGlance: Array.isArray(doc.atAGlance)
       ? doc.atAGlance
           .map(stat => ({ value: stat.value ?? '', label: stat.label ?? '' }))
@@ -105,7 +108,7 @@ function normalizeMember(doc) {
     name: doc.name,
     role: doc.role ?? '',
     bio: doc.bio ?? '',
-    photo: resolveImageUrl(doc.photo),
+    photo: resolveUploadUrl(doc.photo),
     order: doc.order ?? 0,
   }
 }
@@ -165,6 +168,30 @@ export async function getResources() {
     return docs.map(normalizeResource)
   } catch {
     return readJSON('resources.json').then(d => d.map(normalizeResource))
+  }
+}
+
+export async function getResourceBySlug(slug) {
+  try {
+    const payload = await getPayloadInstance()
+    const { docs } = await payload.find({
+      collection: 'resources',
+      where: { slug: { equals: slug } },
+      limit: 1,
+    })
+
+    if (docs.length > 0) return normalizeResource(docs[0])
+
+    const { totalDocs } = await payload.count({ collection: 'resources' })
+    if (totalDocs > 0) return null
+
+    const all = await readJSON('resources.json')
+    const found = all.find(r => r.slug === slug)
+    return found ? normalizeResource(found) : null
+  } catch {
+    const all = await readJSON('resources.json')
+    const found = all.find(r => r.slug === slug)
+    return found ? normalizeResource(found) : null
   }
 }
 
