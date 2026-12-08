@@ -13,6 +13,44 @@ function PageSkeleton() {
   return <div className="h-[420px] w-full animate-pulse rounded-lg bg-surface-container-high md:h-[540px]" />
 }
 
+function LazyPage({ pageNumber, width }) {
+  const ref = useRef(null)
+  const [visible, setVisible] = useState(false)
+
+  useEffect(() => {
+    const el = ref.current
+    if (!el || visible) return undefined
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setVisible(true)
+          observer.disconnect()
+        }
+      },
+      { rootMargin: '800px 0px' },
+    )
+    observer.observe(el)
+    return () => observer.disconnect()
+  }, [visible])
+
+  return (
+    <div ref={ref}>
+      {visible ? (
+        <Page
+          pageNumber={pageNumber}
+          width={width}
+          renderTextLayer
+          renderAnnotationLayer={false}
+          loading={<PageSkeleton />}
+          className="overflow-hidden rounded-md shadow-[0_12px_30px_-18px_rgba(47,37,34,0.4)]"
+        />
+      ) : (
+        <PageSkeleton />
+      )}
+    </div>
+  )
+}
+
 export default function FlipbookViewer({ pdfUrl, title = 'Document' }) {
   const [numPages, setNumPages] = useState(null)
   const [pageNumber, setPageNumber] = useState(1)
@@ -238,15 +276,7 @@ export default function FlipbookViewer({ pdfUrl, title = 'Document' }) {
           ) : (
             <div className="mx-auto space-y-6">
               {Array.from({ length: numPages ?? 0 }, (_, i) => (
-                <Page
-                  key={`page-${i + 1}`}
-                  pageNumber={i + 1}
-                  width={pageWidth}
-                  renderTextLayer
-                  renderAnnotationLayer={false}
-                  loading={<PageSkeleton />}
-                  className="overflow-hidden rounded-md shadow-[0_12px_30px_-18px_rgba(47,37,34,0.4)]"
-                />
+                <LazyPage key={`page-${i + 1}`} pageNumber={i + 1} width={pageWidth} />
               ))}
             </div>
           )}
