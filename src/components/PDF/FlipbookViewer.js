@@ -66,15 +66,40 @@ export default function FlipbookViewer({ pdfUrl, title = 'Document' }) {
   const reduceMotion = useReducedMotion()
 
   const [pageWidth, setPageWidth] = useState(760)
+  const [stageBox, setStageBox] = useState({ width: 760, height: 0 })
+  const [pageAspect, setPageAspect] = useState(1.414)
 
   useEffect(() => {
     const el = stageRef.current
     if (!el) return undefined
-    const measure = () => setPageWidth(Math.min(Math.max(el.clientWidth, 320), 820))
+    const measure = () => {
+      const styles = getComputedStyle(el)
+      const padX = (parseFloat(styles.paddingLeft) || 0) + (parseFloat(styles.paddingRight) || 0)
+      const padY = (parseFloat(styles.paddingTop) || 0) + (parseFloat(styles.paddingBottom) || 0)
+      setStageBox({
+        width: Math.max(el.clientWidth - padX, 280),
+        height: Math.max(el.clientHeight - padY, 0),
+      })
+    }
     measure()
     const observer = new ResizeObserver(measure)
     observer.observe(el)
     return () => observer.disconnect()
+  }, [])
+
+  useEffect(() => {
+    const widthLimit =
+      isFullscreen && mode === 'flip' && stageBox.height > 0
+        ? Math.min(stageBox.width, stageBox.height / pageAspect)
+        : stageBox.width
+    setPageWidth(Math.round(Math.min(Math.max(widthLimit, 280), 820)))
+  }, [isFullscreen, mode, stageBox, pageAspect])
+
+  const onPageLoadSuccess = useCallback((page) => {
+    if (page?.width && page?.height) {
+      const aspect = page.height / page.width
+      setPageAspect((prev) => (Math.abs(prev - aspect) > 0.001 ? aspect : prev))
+    }
   }, [])
 
   useEffect(() => {
@@ -243,7 +268,9 @@ export default function FlipbookViewer({ pdfUrl, title = 'Document' }) {
         ref={stageRef}
         onTouchStart={onTouchStart}
         onTouchEnd={onTouchEnd}
-        className="bg-surface-container/40 px-4 py-8 md:px-10 md:py-10"
+        className={`overflow-auto bg-surface-container/40 px-4 py-8 md:px-10 md:py-10 ${
+          mode === 'flip' ? 'flex items-center justify-center' : ''
+        }`}
       >
         <Document
           file={pdfUrl}
@@ -254,7 +281,7 @@ export default function FlipbookViewer({ pdfUrl, title = 'Document' }) {
           suspense={false}
         >
           {mode === 'flip' ? (
-            <div className="mx-auto [perspective:2000px]">
+            <div className="relative mx-auto [perspective:2000px]">
               <AnimatePresence initial={false} mode="popLayout" custom={direction}>
                 <motion.div
                   key={pageNumber}
@@ -269,6 +296,7 @@ export default function FlipbookViewer({ pdfUrl, title = 'Document' }) {
                   <Page
                     pageNumber={pageNumber}
                     width={pageWidth}
+                    onLoadSuccess={onPageLoadSuccess}
                     renderTextLayer={false}
                     renderAnnotationLayer={false}
                     loading={<PageSkeleton />}
