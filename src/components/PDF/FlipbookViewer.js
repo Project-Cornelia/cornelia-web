@@ -300,9 +300,15 @@ export default function FlipbookViewer({ pdfUrl, title = 'Document' }) {
             <ChevronLeft className="h-5 w-5" aria-hidden="true" />
           </button>
 
-          <p aria-live="polite" className="font-body-sm text-sm text-on-surface-variant">
-            Page <span className="font-semibold text-on-surface">{pageNumber}</span> of {numPages}
-          </p>
+          <div className="text-center">
+            <p aria-live="polite" className="font-body-sm text-sm text-on-surface-variant">
+              Page <span className="font-semibold text-on-surface">{pageNumber}</span> of {numPages}
+            </p>
+            <p className="mt-0.5 hidden text-xs text-on-surface-variant/60 sm:block">
+              Use <kbd className="rounded border border-primary/20 px-1 font-mono">←</kbd>{' '}
+              <kbd className="rounded border border-primary/20 px-1 font-mono">→</kbd> to turn pages
+            </p>
+          </div>
 
           <button
             type="button"
