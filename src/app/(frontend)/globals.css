@@ -1094,3 +1094,14 @@ h3 {
     opacity: 0.35;
   }
 }
+
+/* ===== Footer contact form ===== */
+/* Focus highlights the bottom border only, instead of the global orange outline. */
+.footer-field:focus-within {
+  border-color: #785249;
+}
+
+.footer-field:focus-within input,
+.footer-field:focus-within textarea {
+  outline: none;
+}

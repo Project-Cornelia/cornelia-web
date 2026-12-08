@@ -52,7 +52,7 @@ export default function MembersSection() {
             >
               <div className="aspect-square bg-surface-container-high flex items-center justify-center overflow-hidden">
                 {member.photo ? (
-                  <img src={member.photo} alt={member.name} className="w-full h-full object-cover" />
+                  <img src={member.photo} alt={member.name} className="w-full h-full object-cover object-top" />
                 ) : (
                   <span className="text-6xl text-on-surface-variant/30">◎</span>
                 )}

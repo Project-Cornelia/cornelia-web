@@ -91,7 +91,7 @@ export default function ContactForm({ variant = 'full', onSuccess }) {
         </div>
         <div>
           <label className={footerLabelClass}>Name</label>
-          <div className="border-b border-neutral-100/30">
+          <div className="footer-field border-b border-neutral-100/30">
             <input
               type="text"
               placeholder="John Doe"
@@ -105,7 +105,7 @@ export default function ContactForm({ variant = 'full', onSuccess }) {
         </div>
         <div>
           <label className={footerLabelClass}>Email</label>
-          <div className="border-b border-neutral-100/30">
+          <div className="footer-field border-b border-neutral-100/30">
             <input
               type="email"
               placeholder="example@example.com"
@@ -119,7 +119,7 @@ export default function ContactForm({ variant = 'full', onSuccess }) {
         </div>
         <div>
           <label className={footerLabelClass}>Message</label>
-          <div className="border-b border-neutral-100/30">
+          <div className="footer-field border-b border-neutral-100/30">
             <textarea
               placeholder="Your Message Here"
               name="message"
