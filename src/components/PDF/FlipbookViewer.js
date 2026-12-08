@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { Document, Page, pdfjs } from 'react-pdf'
-import { motion, useReducedMotion } from 'motion/react'
+import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
 import { BookOpen, ChevronLeft, ChevronRight, Download, Maximize2, Minimize2, ScrollText } from 'lucide-react'
 import 'react-pdf/dist/Page/TextLayer.css'
 import 'react-pdf/dist/Page/AnnotationLayer.css'
@@ -254,24 +254,28 @@ export default function FlipbookViewer({ pdfUrl, title = 'Document' }) {
           suspense={false}
         >
           {mode === 'flip' ? (
-            <div className="mx-auto [perspective:2400px]">
-              <motion.div
-                key={pageNumber}
-                initial={reduceMotion ? false : { rotateY: direction >= 0 ? 85 : -85 }}
-                animate={{ rotateY: 0 }}
-                transition={reduceMotion ? { duration: 0 } : { duration: 0.5, ease: 'easeOut' }}
-                style={{ transformOrigin: direction >= 0 ? 'left center' : 'right center' }}
-                className="mx-auto w-fit [backface-visibility:hidden] [transform-style:preserve-3d]"
-              >
-                <Page
-                  pageNumber={pageNumber}
-                  width={pageWidth}
-                  renderTextLayer={false}
-                  renderAnnotationLayer={false}
-                  loading={<PageSkeleton />}
-                  className="overflow-hidden rounded-md shadow-[0_16px_40px_-20px_rgba(47,37,34,0.5)]"
-                />
-              </motion.div>
+            <div className="mx-auto [perspective:2000px]">
+              <AnimatePresence initial={false} mode="popLayout" custom={direction}>
+                <motion.div
+                  key={pageNumber}
+                  custom={direction}
+                  initial={reduceMotion ? false : { rotateY: direction >= 0 ? 90 : -90, opacity: 0 }}
+                  animate={{ rotateY: 0, opacity: 1 }}
+                  exit={reduceMotion ? { opacity: 0 } : { rotateY: direction >= 0 ? -90 : 90, opacity: 0 }}
+                  transition={reduceMotion ? { duration: 0 } : { duration: 0.6, ease: [0.4, 0, 0.2, 1] }}
+                  style={{ transformOrigin: direction >= 0 ? 'left center' : 'right center' }}
+                  className="mx-auto w-fit [backface-visibility:hidden] [transform-style:preserve-3d]"
+                >
+                  <Page
+                    pageNumber={pageNumber}
+                    width={pageWidth}
+                    renderTextLayer={false}
+                    renderAnnotationLayer={false}
+                    loading={<PageSkeleton />}
+                    className="overflow-hidden rounded-md shadow-[0_16px_40px_-20px_rgba(47,37,34,0.5)]"
+                  />
+                </motion.div>
+              </AnimatePresence>
             </div>
           ) : (
             <div className="mx-auto space-y-6">
